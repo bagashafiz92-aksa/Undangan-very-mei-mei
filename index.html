@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Wedding of Very &amp; Mei Mei</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1EA;--bg2:#E7EFEC;--ink:#12383A;--soft:#4F6B6B;--gold:#9A7A2E;--card:#FFFFFF;--line:#C9D8D4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F2E30;--bg2:#14393B;--ink:#F1EDE3;--soft:#A9C0BC;--gold:#D2B26A;--card:#184345;--line:#2C5A5B}}
+:root[data-theme="dark"]{--bg:#0F2E30;--bg2:#14393B;--ink:#F1EDE3;--soft:#A9C0BC;--gold:#D2B26A;--card:#184345;--line:#2C5A5B}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 Jost,system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;margin:0;line-height:1.1}
+section{max-width:560px;margin:0 auto;padding:72px 24px;text-align:center;position:relative}
+section.alt{max-width:none;background:var(--bg2)}
+section.alt>div{max-width:560px;margin:0 auto}
+h2{font-size:2.3rem;margin-bottom:8px}
+p{margin:0 0 14px}.soft{color:var(--soft)}.gold{color:var(--gold)}
+.rule{width:56px;height:1px;background:var(--gold);margin:20px auto}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+#petals i{position:absolute;top:-30px;width:10px;height:14px;border-radius:70% 0 70% 0;background:var(--gold);opacity:.35;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(540deg)}}
+#cover{position:fixed;inset:0;z-index:50;background:#12383A;color:#F4F1EA;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));transition:transform 1.1s cubic-bezier(.75,0,.2,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #cover{background:#081D1F}}
+#cover.open{transform:translateY(-100%)}
+#cover .ring{width:128px;height:128px;margin-bottom:24px;color:#D2B26A}
+#cover .ring path,#cover .ring circle{stroke-dasharray:200;stroke-dashoffset:200;animation:draw 2.4s .3s ease forwards}
+#cover .ring circle+circle{animation-delay:.9s}
+@keyframes draw{to{stroke-dashoffset:0}}
+#cover h1{font-size:clamp(3rem,16vw,5.2rem)}
+#cover h1 em{display:block;font-size:.4em;color:#D2B26A;margin:6px 0}
+#cover>*:not(.ring){opacity:0;animation:rise 1s ease forwards}
+#cover>p:nth-of-type(1){animation-delay:.6s}#cover>h1{animation-delay:1s}#cover>.guest{animation-delay:1.5s}#cover>.btn{animation-delay:1.9s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.guest{margin:26px 0 24px}
+.btn{font:500 .95rem Jost,sans-serif;background:#D2B26A;color:#12383A;border:0;border-radius:999px;padding:14px 32px;cursor:pointer;min-height:48px;display:inline-block;text-decoration:none;line-height:20px;transition:transform .2s}
+.btn:active{transform:scale(.96)}
+.btn.line{background:transparent;color:var(--ink);border:1px solid var(--gold)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(3.4rem,17vw,5.6rem)}
+.amp{font:italic 2.3rem "Cormorant Garamond",serif;color:var(--gold)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+.person{margin:36px 0}
+.avatar{width:150px;height:190px;margin:0 auto 18px;border:1px solid var(--gold);border-radius:75px 75px 4px 4px;background:linear-gradient(160deg,var(--bg2),var(--line));display:grid;place-items:center;color:var(--soft);font-size:.8rem;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.person h3{font-size:2rem}
+.events{display:grid;gap:16px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 20px}
+.card h3{font-size:1.7rem;margin-bottom:6px}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px}
+.count div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 4px}
+.count b{display:block;font:600 1.9rem "Cormorant Garamond",serif;color:var(--gold)}
+.count b.tick{animation:pop .4s}
+@keyframes pop{50%{transform:translateY(-4px)}}
+.count span{font-size:.8rem;color:var(--soft)}
+.story{text-align:left;border-left:1px solid var(--gold);padding-left:20px;margin:30px 0 0 8px}
+.story h3{font-size:1.5rem;color:var(--gold)}.story div{margin-bottom:24px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}
+.gal div{aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,var(--line),var(--bg2));display:grid;place-items:center;font-size:.8rem;color:var(--soft);overflow:hidden}
+.gal div:nth-child(1),.gal div:nth-child(6){grid-column:span 2;aspect-ratio:2/1}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.gal div:hover img{transform:scale(1.06)}
+.acc{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}
+.acc b{display:block;font:600 1.15rem Jost,sans-serif;letter-spacing:.04em}.acc small{color:var(--soft)}
+.acc .btn{padding:10px 18px;min-height:44px;font-size:.85rem}
+form{text-align:left;display:grid;gap:14px;margin-top:24px}
+label{font-size:.9rem;color:var(--soft)}
+input,select,textarea{width:100%;font:400 1rem Jost,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:4px;min-height:48px}
+footer{text-align:center;padding:40px 24px 56px;color:var(--soft);font-size:.9rem}
+#music{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--gold);cursor:pointer;display:none;place-items:center}
+#music.on{display:grid}#music.spin svg{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#tool{display:none;max-width:560px;margin:0 auto;padding:calc(48px + env(safe-area-inset-top,0px)) 24px;text-align:left}
+#tool code{display:block;word-break:break-all;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}#petals{display:none}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="tool"></div>
+<div id="app">
+<div id="petals" aria-hidden="true"></div>
+<div id="cover">
+  <svg class="ring" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="24" cy="36" r="15"/><circle cx="40" cy="36" r="15"/><path d="M32 6l3.5 6h-7z"/></svg>
+  <p>The Wedding of</p>
+  <h1 id="cvNames"></h1>
+  <p class="guest">Kepada Yth.<br><strong id="guest">Bapak/Ibu/Saudara/i</strong><br><small>Mohon maaf bila ada kesalahan penulisan nama dan gelar.</small></p>
+  <button class="btn" id="openBtn" type="button">Buka undangan</button>
+</div>
+<main id="main"></main>
+</div>
+<button id="music" type="button" aria-label="Putar atau jeda musik"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
+
+<script>
+/* ====== UBAH DATA DI SINI SAJA ====== */
+var C={
+  groom:{short:'Very',full:'Very [Nama Lengkap]',parents:'Putra dari Bapak [Nama Ayah] dan Ibu [Nama Ibu]',photo:''},
+  bride:{short:'Mei Mei',full:'Mei Mei [Nama Lengkap]',parents:'Putri dari Bapak [Nama Ayah] dan Ibu [Nama Ibu]',photo:''},
+  hari:'Sabtu, 20 Februari 2027', kota:'[Nama Kota], [Provinsi]',
+  countdown:'2027-02-20T11:00:00+07:00', calStart:'20270220T040000Z', calEnd:'20270220T070000Z',
+  akad:{jam:'09.00 WIB',tempat:'[Nama tempat]',alamat:'[Alamat lengkap]'},
+  resepsi:{jam:'11.00 – 14.00 WIB',tempat:'[Nama gedung]',alamat:'[Alamat lengkap]'},
+  maps:'https://maps.google.com/',
+  wa:'62800000000',
+  kutipan:'[Tulis kutipan atau ayat pilihan kalian di sini.]', sumber:'[Sumber kutipan]',
+  cerita:[['Pertemuan','[Ceritakan bagaimana kalian pertama kali bertemu.]'],['Tumbuh bersama','[Ceritakan momen yang membuat kalian semakin dekat.]'],['Lamaran','[Ceritakan bagaimana kalian memutuskan melangkah ke pernikahan.]']],
+  hadiah:[{bank:'[Nama Bank]',no:'[Nomor Rekening]',nama:'Very [Nama]'},{bank:'[Nama Bank]',no:'[Nomor Rekening]',nama:'Mei Mei [Nama]'}],
+  galeri:[] /* isi dengan alamat foto https://..., maksimal 6 */
+};
+/* ====== SELESAI ====== */
+(function(){
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function img(u,alt){return /^https:\/\//.test(u)?'<img src="'+esc(u)+'" alt="'+esc(alt)+'" loading="lazy">':''}
+  var title=C.groom.short+' & '+C.bride.short;
+  document.title='The Wedding of '+title;
+  document.getElementById('cvNames').innerHTML=esc(C.groom.short)+'<em>&amp;</em>'+esc(C.bride.short);
+  var g='';for(var i=0;i<6;i++){g+='<div>'+(img(C.galeri[i]||'','Foto '+(i+1))||'Foto '+(i+1))+'</div>'}
+  var mp=function(p,fb){return '<div class="avatar">'+(img(p.photo,p.full)||fb)+'</div>'};
+  var acc=C.hadiah.map(function(h){return '<div class="card acc"><div><small>'+esc(h.bank)+'</small><b>'+esc(h.no)+'</b><small>a.n. '+esc(h.nama)+'</small></div><button class="btn line" type="button" data-copy="'+esc(h.no)+'">Salin</button></div>'}).join('');
+  var st=C.cerita.map(function(c){return '<div><h3>'+esc(c[0])+'</h3><p>'+esc(c[1])+'</p></div>'}).join('');
+  var cal='https://www.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('The Wedding of '+title)+'&dates='+C.calStart+'/'+C.calEnd+'&location='+encodeURIComponent(C.resepsi.tempat+' '+C.resepsi.alamat);
+  document.getElementById('main').innerHTML=
+  '<section class="hero"><p class="soft rv">Kami mengundang Anda ke pernikahan kami</p><h1 class="rv">'+esc(C.groom.short)+'</h1><div class="amp rv">&amp;</div><h1 class="rv">'+esc(C.bride.short)+'</h1><div class="rule"></div><p class="rv">'+esc(C.hari)+'</p><p class="soft rv">'+esc(C.kota)+'</p></section>'+
+  '<section class="alt"><div class="rv"><p class="soft"><em>“'+esc(C.kutipan)+'”</em></p><p class="gold">'+esc(C.sumber)+'</p><div class="rule"></div><p>Dengan segala kerendahan hati, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberi doa restu pada hari bahagia kami.</p></div></section>'+
+  '<section><h2 class="rv">Mempelai</h2><div class="person rv">'+mp(C.groom,'Foto mempelai pria')+'<h3>'+esc(C.groom.full)+'</h3><p class="soft">'+esc(C.groom.parents)+'</p></div><div class="amp">&amp;</div><div class="person rv">'+mp(C.bride,'Foto mempelai wanita')+'<h3>'+esc(C.bride.full)+'</h3><p class="soft">'+esc(C.bride.parents)+'</p></div></section>'+
+  '<section class="alt"><div><h2 class="rv">Menuju hari bahagia</h2><div class="count rv"><div><b id="d">0</b><span>Hari</span></div><div><b id="h">0</b><span>Jam</span></div><div><b id="m">0</b><span>Menit</span></div><div><b id="s">0</b><span>Detik</span></div></div><div class="events">'+
+  '<div class="card rv"><h3>Akad nikah</h3><p>'+esc(C.hari)+'<br>Pukul '+esc(C.akad.jam)+'</p><p class="soft">'+esc(C.akad.tempat)+'<br>'+esc(C.akad.alamat)+'</p></div>'+
+  '<div class="card rv"><h3>Resepsi</h3><p>'+esc(C.hari)+'<br>Pukul '+esc(C.resepsi.jam)+'</p><p class="soft">'+esc(C.resepsi.tempat)+'<br>'+esc(C.resepsi.alamat)+'</p><a class="btn line" href="'+esc(C.maps)+'" target="_blank" rel="noopener">Buka Google Maps</a></div></div>'+
+  '<p style="margin-top:24px"><a class="btn line" href="'+esc(cal)+'" target="_blank" rel="noopener">Simpan ke kalender</a></p></div></section>'+
+  '<section><h2 class="rv">Cerita kami</h2><div class="story rv">'+st+'</div></section>'+
+  '<section class="alt"><div><h2 class="rv">Galeri</h2><div class="gal rv">'+g+'</div></div></section>'+
+  '<section><h2 class="rv">Hadiah digital</h2><p class="soft rv">Doa restu Anda sudah sangat berarti. Bila ingin memberi tanda kasih, Anda bisa mengirimnya lewat rekening berikut.</p><div class="rv">'+acc+'</div><p id="copied" class="gold" style="margin-top:12px;min-height:24px" role="status"></p></section>'+
+  '<section class="alt"><div><h2 class="rv">Konfirmasi kehadiran</h2><p class="soft rv">Isi form ini dan jawaban Anda terkirim lewat WhatsApp ke mempelai.</p><form id="rsvp" class="rv"><label>Nama<input id="nm" required minlength="2" autocomplete="name"></label><label>Kehadiran<select id="st"><option>Ya, saya akan hadir</option><option>Maaf, saya belum bisa hadir</option></select></label><label>Jumlah tamu<input id="gs" type="number" min="1" max="10" value="1"></label><label>Ucapan dan doa<textarea id="ms" rows="3"></textarea></label><button class="btn" type="submit">Kirim konfirmasi</button></form></div></section>'+
+  '<footer><p>Atas kehadiran dan doa restu Anda, kami ucapkan terima kasih.</p><h2 class="gold" style="font-size:2rem">'+esc(title)+'</h2><p><button class="btn line" id="share" type="button">Bagikan undangan</button></p></footer>';
+
+  /* nama tamu dari link: ...#budi-santoso */
+  var hash=location.hash.slice(1);
+  var guestEl=document.getElementById('guest');
+  if(hash==='buat-link'){document.getElementById('app').style.display='none';tool()}
+  else if(/^[A-Za-z0-9-]{1,60}$/.test(hash)){var nm=hash.split('-').map(function(w){return w.charAt(0).toUpperCase()+w.slice(1)}).join(' ');guestEl.textContent=nm;var n=document.getElementById('nm');if(n)n.value=nm}
+
+  function tool(){
+    var t=document.getElementById('tool');t.style.display='block';
+    t.innerHTML='<h2>Pembuat link tamu</h2><p class="soft">Ketik nama tamu, lalu salin link yang menampilkan namanya di sampul undangan. Pakai huruf dan angka saja.</p><label>Nama tamu<input id="gn" placeholder="Budi Santoso" autocomplete="off"></label><code id="lk">Link akan muncul di sini</code><button class="btn" id="cp" type="button">Salin link</button> <p id="cpn" class="gold" role="status"></p>';
+    var base=location.href.split('#')[0];
+    document.getElementById('gn').addEventListener('input',function(e){var s=e.target.value.trim().replace(/[^A-Za-z0-9 ]/g,'').replace(/\s+/g,'-');document.getElementById('lk').textContent=s?base+'#'+s:'Link akan muncul di sini'});
+    document.getElementById('cp').addEventListener('click',function(){var v=document.getElementById('lk').textContent;copy(v,document.getElementById('cpn'),'Link tersalin.')});
+  }
+  function copy(v,el,okMsg){try{navigator.clipboard.writeText(v).then(function(){el.textContent=okMsg},function(){el.textContent='Salin manual: '+v})}catch(e){el.textContent='Salin manual: '+v}}
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){copy(b.getAttribute('data-copy'),document.getElementById('copied'),'Nomor rekening tersalin.')})});
+
+  /* hitung mundur */
+  var target=new Date(C.countdown).getTime(),last={};
+  function tick(){var t=Math.max(0,target-Date.now()),v={d:Math.floor(t/864e5),h:Math.floor(t%864e5/36e5),m:Math.floor(t%36e5/6e4),s:Math.floor(t%6e4/1e3)};
+    for(var k in v){var e=document.getElementById(k);if(e&&last[k]!==v[k]){e.textContent=v[k];if(last[k]!==undefined){e.classList.remove('tick');void e.offsetWidth;e.classList.add('tick')}last[k]=v[k]}}}
+  tick();setInterval(tick,1000);
+
+  /* RSVP */
+  document.getElementById('rsvp').addEventListener('submit',function(e){e.preventDefault();
+    var txt='Halo, saya '+document.getElementById('nm').value+'. '+document.getElementById('st').value+' ('+document.getElementById('gs').value+' orang).'+(document.getElementById('ms').value?' Ucapan: '+document.getElementById('ms').value:'');
+    window.open('https://wa.me/'+C.wa+'?text='+encodeURIComponent(txt),'_blank')});
+  document.getElementById('share').addEventListener('click',function(){var u=location.href.split('#')[0],d={title:document.title,text:'Kami mengundang Anda ke pernikahan '+title,url:u};
+    if(navigator.share){navigator.share(d).catch(function(){})}else{copy(u,document.getElementById('copied'),'Link undangan tersalin.')}});
+
+  /* kelopak jatuh */
+  var pw=document.getElementById('petals'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(!reduce){for(var p=0;p<14;p++){var el=document.createElement('i');el.style.left=Math.random()*100+'%';el.style.setProperty('--dx',(Math.random()*120-60)+'px');el.style.animationDuration=(12+Math.random()*12)+'s';el.style.animationDelay=(-Math.random()*20)+'s';el.style.transform='scale('+(.6+Math.random()*.9)+')';pw.appendChild(el)}}
+
+  /* muncul saat scroll */
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.15});rv.forEach(function(r){io.observe(r)})}else{rv.forEach(function(r){r.classList.add('in')})}
+
+  /* musik lembut buatan browser */
+  var ctx,playing=false,timer,mb=document.getElementById('music'),notes=[261.63,293.66,329.63,392,440,523.25,392,329.63];
+  function note(f){var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,ctx.currentTime);g.gain.linearRampToValueAtTime(.05,ctx.currentTime+.08);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+2.4);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+2.5)}
+  function start(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();var i=0;playing=true;mb.classList.add('spin');note(notes[0]);timer=setInterval(function(){i=(i+1)%notes.length;note(notes[i])},900)}catch(e){}}
+  function stop(){playing=false;mb.classList.remove('spin');clearInterval(timer)}
+  mb.addEventListener('click',function(){playing?stop():start()});
+
+  document.getElementById('openBtn').addEventListener('click',function(){
+    var c=document.getElementById('cover');c.classList.add('open');mb.classList.add('on');start();
+    setTimeout(function(){c.style.display='none'},1200)});
+  document.body.style.overflow=hash==='buat-link'?'':'hidden';
+  document.getElementById('openBtn').addEventListener('click',function(){document.body.style.overflow=''});
+})();
+</script>
+</body>
+</html>
